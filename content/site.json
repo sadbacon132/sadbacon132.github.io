@@ -1,0 +1,36 @@
+{
+  "name": "andris",
+  "intro": "I'm a developer who makes small, focused [Mac apps](projects/). I write about what I'm building on my [blog](blog/) and post [photos](photos/) from wherever I am.",
+  "cta_text": "Read the blog →",
+  "cta_link": "blog/",
+  "city": "Auckland",
+  "timezone": "Pacific/Auckland",
+  "projects": [
+    {
+      "name": "Example App",
+      "note": "does one thing well",
+      "right": ".dmg ↓",
+      "link": "https://github.com/USER/REPO/releases/latest/download/ExampleApp.dmg"
+    },
+    {
+      "name": "Another App",
+      "note": "menu bar utility",
+      "right": "soon",
+      "link": ""
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/"
+    },
+    {
+      "label": "Photos",
+      "url": "photos/"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:andris.majtanramos2005@gmail.com"
+    }
+  ]
+}

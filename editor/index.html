@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site editor</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <aside>
+    <div class="brand" id="brand">editor</div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#photos">Photos</a>
+    </nav>
+    <div class="aside-bottom">
+      <a href="/site/" target="_blank" class="muted">View site ↗</a>
+      <button id="publish" class="primary">Publish</button>
+      <div id="status" class="status"></div>
+    </div>
+  </aside>
+  <main id="view"></main>
+  <input type="file" id="picker" hidden multiple>
+  <script src="editor.js"></script>
+</body>
+</html>

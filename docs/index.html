@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>andris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <span class="name">andris</span>
+    <p class="intro">I'm a developer who makes small, focused <a href="projects/">Mac apps</a>. I write about what I'm building on my <a href="blog/">blog</a> and post <a href="photos/">photos</a> from wherever I am.</p>
+    <a class="cta" href="blog/">Read the blog →</a>
+
+    <section>
+      <h2 class="label">Projects</h2>
+      <ul class="rows">
+      <li><span>Example App<span class="note">does one thing well</span></span><a class="right" href="https://github.com/USER/REPO/releases/latest/download/ExampleApp.dmg">.dmg ↓</a></li>
+      <li><span>Another App<span class="note">menu bar utility</span></span><span class="right">soon</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="label">Writing</h2>
+      <ul class="rows">
+      <li><a href="blog/hello-world.html">Hello, world</a><span class="right">Dec 2026</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="label">Elsewhere</h2>
+      <div class="inline">
+      <a href="https://github.com/">GitHub</a>
+        <a href="photos/">Photos</a>
+        <a href="mailto:andris.majtanramos2005@gmail.com">Email</a>
+      </div>
+    </section>
+
+    <p class="clock">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>
+      <span id="clock"></span>
+    </p>
+  </main>
+
+  <script>
+    const TIME_ZONE = "Pacific/Auckland";
+    const CITY = "Auckland";
+    function tick() {
+      const t = new Date().toLocaleTimeString("en-NZ", { hour12: false, timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+      document.getElementById("clock").textContent = `${t} in ${CITY}`;
+    }
+    tick(); setInterval(tick, 10000);
+  </script>
+</body>
+</html>
