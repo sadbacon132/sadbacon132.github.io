@@ -1,8 +1,8 @@
 [
-  {"src": "media/photos/placeholder-1.svg", "caption": ""},
-  {"src": "media/photos/placeholder-2.svg", "caption": ""},
-  {"src": "media/photos/placeholder-3.svg", "caption": ""},
-  {"src": "media/photos/placeholder-4.svg", "caption": ""},
-  {"src": "media/photos/placeholder-5.svg", "caption": ""},
-  {"src": "media/photos/placeholder-6.svg", "caption": ""}
+  {"src": "https://pub-a3018031205840e5842c2ece4c36c8cd.r2.dev/photos/placeholder-1.svg", "caption": ""},
+  {"src": "https://pub-a3018031205840e5842c2ece4c36c8cd.r2.dev/photos/placeholder-2.svg", "caption": ""},
+  {"src": "https://pub-a3018031205840e5842c2ece4c36c8cd.r2.dev/photos/placeholder-3.svg", "caption": ""},
+  {"src": "https://pub-a3018031205840e5842c2ece4c36c8cd.r2.dev/photos/placeholder-4.svg", "caption": ""},
+  {"src": "https://pub-a3018031205840e5842c2ece4c36c8cd.r2.dev/photos/placeholder-5.svg", "caption": ""},
+  {"src": "https://pub-a3018031205840e5842c2ece4c36c8cd.r2.dev/photos/placeholder-6.svg", "caption": ""}
 ]

@@ -1,6 +1,6 @@
 {
   "name": "andris",
-  "intro": "I'm a developer who makes small, focused [Mac apps](projects/). I write about what I'm building on my [blog](blog/) and post [photos](photos/) from wherever I am.",
+  "intro": "I'm a developer who makes small, focused <a href=\"projects/\">Mac apps</a>. I write about what I'm building on my <a href=\"blog/\">blog</a> and post <a href=\"photos/\">photos</a> from wherever I am.",
   "cta_text": "Read the blog →",
   "cta_link": "blog/",
   "city": "Auckland",
@@ -32,5 +32,31 @@
       "label": "Email",
       "url": "mailto:andris.majtanramos2005@gmail.com"
     }
-  ]
+  ],
+  "theme": {
+    "bg": "#1f1f1f",
+    "text": "#ececec",
+    "muted": "#8e8e8e",
+    "accent": "#ececec",
+    "font": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
+    "size": 15,
+    "leading": 1.65,
+    "column": 560,
+    "top": 96,
+    "gap": 56,
+    "radius": 6,
+    "links": "plain"
+  },
+  "labels": {
+    "projects": "Projects",
+    "writing": "Writing",
+    "elsewhere": "Elsewhere",
+    "photos": "Photos"
+  },
+  "show": {
+    "projects": true,
+    "writing": true,
+    "elsewhere": true,
+    "clock": true
+  }
 }

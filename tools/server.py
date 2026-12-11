@@ -5,9 +5,11 @@
 import json
 import mimetypes
 import re
+import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,6 +17,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
+import r2  # noqa: E402
 
 ROOT = build.ROOT
 CONTENT = build.CONTENT
@@ -23,6 +26,7 @@ EDITOR = ROOT / "editor"
 MEDIA = OUT / "media"
 PORT = 4321
 MAX_UPLOAD = 100 * 1024 * 1024  # GitHub refuses files over 100 MB
+MAX_R2_UPLOAD = 4_900_000_000  # R2's limit for a single upload is just under 5 GB
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".heic", ".heif", ".avif"}
 VIDEO_EXT = {".mp4", ".mov", ".webm", ".m4v"}
@@ -92,7 +96,8 @@ def strip_metadata(path):
 
 
 def write_post(slug, title, date, draft, body):
-    front = f"---\ntitle: {title.strip() or 'Untitled'}\ndate: {date}\n"
+    title = " ".join(title.split()) or "Untitled"
+    front = f"---\ntitle: {title}\ndate: {date}\nformat: html\n"
     if draft:
         front += "draft: true\n"
     (CONTENT / "posts" / f"{slug}.md").write_text(front + "---\n" + body.rstrip() + "\n")
@@ -133,6 +138,17 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         return self.rfile.read(length) if length else b""
 
+    def save_body(self, path, length):
+        """Write an upload to disk bit by bit, so big files don't fill up memory."""
+        with open(path, "wb") as f:
+            left = length
+            while left > 0:
+                chunk = self.rfile.read(min(left, 1024 * 1024))
+                if not chunk:
+                    raise RuntimeError("The upload was interrupted.")
+                f.write(chunk)
+                left -= len(chunk)
+
     def body_json(self):
         return json.loads(self.body_bytes() or b"{}")
 
@@ -153,13 +169,16 @@ class Handler(BaseHTTPRequestHandler):
                 "photos": build.load_photos(),
                 "posts": posts,
                 "git": (ROOT / ".git").exists(),
+                "storage": "r2" if r2.load_config() else "local",
             })
         if path == "/api/post":
             slug = slugify(q.get("slug", [""])[0])
             file = CONTENT / "posts" / f"{slug}.md"
             if not file.exists():
                 return self.send(404, {"error": "No such post"})
-            return self.send(200, build.parse_post(file))
+            post = build.parse_post(file)
+            post["html"] = post["body"] if post["format"] == "html" else build.markdown(post["body"], "")
+            return self.send(200, post)
         if path.startswith("/site/") or path == "/site":
             return self.serve_file(OUT, path[len("/site/"):])
         if path == "/":
@@ -204,20 +223,32 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, {"ok": True})
 
             if url.path == "/api/upload":
+                cfg = r2.load_config()
                 length = int(self.headers.get("Content-Length") or 0)
-                if length > MAX_UPLOAD:
-                    return self.send(413, {"error": "Files over 100 MB can't go in the site. Put big files (like DMGs) in a GitHub Release, and long videos on YouTube or Vimeo."})
+                limit = MAX_R2_UPLOAD if cfg else MAX_UPLOAD
+                if length > limit:
+                    msg = ("Files over 4.9 GB can't be uploaded in one go." if cfg else
+                           "Files over 100 MB can't go in the site folder. Set up Cloudflare R2 (see README) to upload big files.")
+                    return self.send(413, {"error": msg})
                 name = safe_filename(q.get("name", ["file"])[0])
                 ext = Path(name).suffix.lower()
                 kind = "photos" if ext in IMAGE_EXT else "videos" if ext in VIDEO_EXT else "files"
-                folder = MEDIA / kind
-                folder.mkdir(parents=True, exist_ok=True)
-                path = unique_path(folder, name)
-                path.write_bytes(self.body_bytes())
-                if kind == "photos":
-                    path = prepare_image(path)
-                warning = strip_metadata(path) if kind in ("photos", "videos") else None
-                return self.send(200, {"src": path.relative_to(OUT).as_posix(), "kind": kind, "name": path.name, "warning": warning})
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / name
+                    self.save_body(path, length)
+                    if kind == "photos":
+                        path = prepare_image(path)
+                    warning = strip_metadata(path) if kind in ("photos", "videos") else None
+                    if cfg:
+                        key = f"{kind}/{path.stem}-{secrets.token_hex(3)}{path.suffix}"
+                        src = r2.upload_file(cfg, path, key, download_name=path.name if kind == "files" else None)
+                    else:
+                        folder = MEDIA / kind
+                        folder.mkdir(parents=True, exist_ok=True)
+                        dest = unique_path(folder, path.name)
+                        shutil.move(str(path), dest)
+                        src = dest.relative_to(OUT).as_posix()
+                return self.send(200, {"src": src, "kind": kind, "name": path.name, "warning": warning})
 
             if url.path == "/api/publish":
                 build.build()

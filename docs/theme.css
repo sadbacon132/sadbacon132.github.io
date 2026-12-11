@@ -1,0 +1,14 @@
+/* Written by the editor's Design panel. */
+:root {
+  --bg: #1f1f1f;
+  --text: #ececec;
+  --muted: #8e8e8e;
+  --accent: #ececec;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --size: 15px;
+  --leading: 1.65;
+  --column: 560px;
+  --top: 96px;
+  --gap: 56px;
+  --radius: 6px;
+}

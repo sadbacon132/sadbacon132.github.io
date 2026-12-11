@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>andris</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <main>
@@ -40,16 +41,14 @@
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>
       <span id="clock"></span>
     </p>
+    <script>
+      const TIME_ZONE = "Pacific/Auckland", CITY = "Auckland";
+      function tick() {
+        const t = new Date().toLocaleTimeString("en-NZ", { hour12: false, timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+        document.getElementById("clock").textContent = `${t} in ${CITY}`;
+      }
+      tick(); setInterval(tick, 10000);
+    </script>
   </main>
-
-  <script>
-    const TIME_ZONE = "Pacific/Auckland";
-    const CITY = "Auckland";
-    function tick() {
-      const t = new Date().toLocaleTimeString("en-NZ", { hour12: false, timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
-      document.getElementById("clock").textContent = `${t} in ${CITY}`;
-    }
-    tick(); setInterval(tick, 10000);
-  </script>
 </body>
 </html>

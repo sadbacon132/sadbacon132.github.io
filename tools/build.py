@@ -93,6 +93,11 @@ def render_block(block, root):
     return "<p>" + "<br>".join(inline(l, root) for l in lines) + "</p>"
 
 
+def fix_html_urls(text, root):
+    """Rich text from the editor stores paths from the site root; adjust them for the page's depth."""
+    return re.sub(r'(src|href)="([^"]*)"', lambda m: f'{m.group(1)}="{fix_url(m.group(2), root)}"', text or "")
+
+
 def markdown(text, root):
     blocks = [b for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
     return "\n".join(render_block(b, root) for b in blocks)
@@ -100,8 +105,22 @@ def markdown(text, root):
 
 # ---------- Content ----------
 
+DEFAULT_THEME = {
+    "bg": "#1f1f1f", "text": "#ececec", "muted": "#8e8e8e", "accent": "#ececec",
+    "font": '"Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
+    "size": 15, "leading": 1.65, "column": 560, "top": 96, "gap": 56, "radius": 6, "links": "plain",
+}
+UNITS = {"size": "px", "column": "px", "top": "px", "gap": "px", "radius": "px"}
+DEFAULT_LABELS = {"projects": "Projects", "writing": "Writing", "elsewhere": "Elsewhere", "photos": "Photos"}
+DEFAULT_SHOW = {"projects": True, "writing": True, "elsewhere": True, "clock": True}
+
+
 def load_site():
-    return json.loads((CONTENT / "site.json").read_text())
+    site = json.loads((CONTENT / "site.json").read_text())
+    site["theme"] = {**DEFAULT_THEME, **site.get("theme", {})}
+    site["labels"] = {**DEFAULT_LABELS, **site.get("labels", {})}
+    site["show"] = {**DEFAULT_SHOW, **site.get("show", {})}
+    return site
 
 
 def load_photos():
@@ -124,8 +143,15 @@ def parse_post(path):
         "title": meta.get("title", path.stem),
         "date": meta.get("date", ""),
         "draft": meta.get("draft", "").lower() == "true",
+        "format": meta.get("format", "markdown"),
         "body": body,
     }
+
+
+def post_html(post, root):
+    if post["format"] == "html":
+        return fix_html_urls(post["body"], root)
+    return markdown(post["body"], root)
 
 
 def load_posts(include_drafts=False):
@@ -149,6 +175,15 @@ def nice_date(d, short=False):
 def fill(template, **values):
     text = (TEMPLATES / template).read_text()
     return re.sub(r"\{\{(\w+)\}\}", lambda m: str(values.get(m.group(1), "")), text)
+
+
+def theme_css(theme):
+    lines = [f"  --{k}: {v}{UNITS.get(k, '')};" for k, v in theme.items() if k != "links"]
+    css = "/* Written by the editor's Design panel. */\n:root {\n" + "\n".join(lines) + "\n}\n"
+    if theme.get("links") == "underline":
+        css += (".intro a, article a { text-decoration: underline; text-underline-offset: 3px;"
+                " text-decoration-color: var(--faint); }\n")
+    return css
 
 
 def project_rows(projects, root):
@@ -177,18 +212,34 @@ def post_rows(posts, root, short):
 def section(label, inner, tag="ul", cls="rows"):
     if not inner:
         return ""
-    return f'<section>\n      <h2 class="label">{label}</h2>\n      <{tag} class="{cls}">\n      {inner}\n      </{tag}>\n    </section>'
+    return f'<section>\n      <h2 class="label">{esc(label)}</h2>\n      <{tag} class="{cls}">\n      {inner}\n      </{tag}>\n    </section>'
+
+
+CLOCK = """<p class="clock">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>
+      <span id="clock"></span>
+    </p>
+    <script>
+      const TIME_ZONE = "%(tz)s", CITY = "%(city)s";
+      function tick() {
+        const t = new Date().toLocaleTimeString("en-NZ", { hour12: false, timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+        document.getElementById("clock").textContent = `${t} in ${CITY}`;
+      }
+      tick(); setInterval(tick, 10000);
+    </script>"""
 
 
 def build():
     site = load_site()
     posts = load_posts()
     photos = load_photos()
+    labels, show = site["labels"], site["show"]
     name = esc(site.get("name", ""))
 
     (OUT / "blog").mkdir(parents=True, exist_ok=True)
     (OUT / "projects").mkdir(exist_ok=True)
     (OUT / "photos").mkdir(exist_ok=True)
+    (OUT / "theme.css").write_text(theme_css(site["theme"]))
 
     # Home
     links = "\n        ".join(
@@ -197,39 +248,41 @@ def build():
     cta = ""
     if site.get("cta_text"):
         cta = f'<a class="cta" href="{esc(fix_url(site.get("cta_link", ""), ""))}">{esc(site["cta_text"])}</a>'
+    clock = CLOCK % {"tz": esc(site.get("timezone", "UTC")), "city": esc(site.get("city", ""))} if show["clock"] else ""
     (OUT / "index.html").write_text(fill(
         "home.html",
         name=name,
-        intro=inline(site.get("intro", ""), ""),
+        intro=fix_html_urls(site.get("intro", ""), ""),
         cta=cta,
-        projects_section=section("Projects", project_rows(site.get("projects", []), "")),
-        writing_section=section("Writing", post_rows(posts[:5], "", short=True)),
-        links_section=section("Elsewhere", links, tag="div", cls="inline"),
-        city=esc(site.get("city", "")),
-        timezone=esc(site.get("timezone", "UTC")),
+        projects_section=section(labels["projects"], project_rows(site.get("projects", []), "")) if show["projects"] else "",
+        writing_section=section(labels["writing"], post_rows(posts[:5], "", short=True)) if show["writing"] else "",
+        links_section=section(labels["elsewhere"], links, tag="div", cls="inline") if show["elsewhere"] else "",
+        clock=clock,
     ))
 
     # Blog index + posts
-    (OUT / "blog" / "index.html").write_text(fill("blog.html", name=name, posts=post_rows(posts, "../", short=False)))
+    (OUT / "blog" / "index.html").write_text(fill(
+        "blog.html", name=name, label=esc(labels["writing"]), posts=post_rows(posts, "../", short=False)))
     wanted = {f"{p['slug']}.html" for p in posts} | {"index.html"}
     for old in (OUT / "blog").glob("*.html"):
         if old.name not in wanted:
             old.unlink()  # post was deleted or turned into a draft
     for p in posts:
         (OUT / "blog" / f"{p['slug']}.html").write_text(fill(
-            "post.html", name=name, title=esc(p["title"]), date=nice_date(p["date"]), body=markdown(p["body"], "../"),
+            "post.html", name=name, title=esc(p["title"]), date=nice_date(p["date"]),
+            writing_label=esc(labels["writing"]), body=post_html(p, "../"),
         ))
 
     # Projects
     (OUT / "projects" / "index.html").write_text(fill(
-        "projects.html", name=name, projects=project_rows(site.get("projects", []), "../")))
+        "projects.html", name=name, label=esc(labels["projects"]), projects=project_rows(site.get("projects", []), "../")))
 
     # Photos
     grid = "\n      ".join(
-        f'<a href="../{esc(ph["src"])}"><img src="../{esc(ph["src"])}" alt="{esc(ph.get("caption", ""))}" loading="lazy"></a>'
+        f'<a href="{esc(fix_url(ph["src"], "../"))}"><img src="{esc(fix_url(ph["src"], "../"))}" alt="{esc(ph.get("caption", ""))}" loading="lazy"></a>'
         for ph in photos
     )
-    (OUT / "photos" / "index.html").write_text(fill("photos.html", name=name, photos=grid))
+    (OUT / "photos" / "index.html").write_text(fill("photos.html", name=name, label=esc(labels["photos"]), photos=grid))
 
     (OUT / ".nojekyll").write_text("")  # tell GitHub Pages to serve files as-is
 

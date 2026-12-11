@@ -4,24 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Site editor</title>
+  <!-- The real site styles, so the middle of the editor looks exactly like the site -->
+  <link rel="stylesheet" href="/site/style.css">
   <link rel="stylesheet" href="editor.css">
 </head>
-<body>
-  <aside>
-    <div class="brand" id="brand">editor</div>
+<body class="ui">
+  <aside class="ui-side">
+    <div class="ui-brand" id="brand">editor</div>
     <nav id="nav">
       <a href="#home">Home</a>
       <a href="#projects">Projects</a>
       <a href="#writing">Writing</a>
       <a href="#photos">Photos</a>
     </nav>
-    <div class="aside-bottom">
-      <a href="/site/" target="_blank" class="muted">View site ↗</a>
-      <button id="publish" class="primary">Publish</button>
-      <div id="status" class="status"></div>
+    <div class="ui-side-bottom">
+      <a href="/site/" target="_blank" class="ui-dim">View site ↗</a>
+      <button id="publish" class="ui-btn ui-primary">Publish</button>
+      <div id="status" class="ui-status"></div>
     </div>
   </aside>
-  <main id="view"></main>
+
+  <div class="ui-center">
+    <div id="insertbar" class="ui-insertbar" hidden></div>
+    <div id="canvas"></div>
+  </div>
+
+  <aside class="ui-panel">
+    <div class="ui-tabs">
+      <button data-tab="page" class="on">Page</button>
+      <button data-tab="design">Design</button>
+    </div>
+    <div id="panel"></div>
+  </aside>
+
+  <div id="fmt" class="ui-fmt" hidden></div>
   <input type="file" id="picker" hidden multiple>
   <script src="editor.js"></script>
 </body>

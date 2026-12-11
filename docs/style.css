@@ -1,12 +1,21 @@
-/* ---------- Colors & sizes: change these to restyle everything ---------- */
+/* The look of the site.
+   Colors, font, sizes and spacing come from theme.css, which the editor's Design panel writes.
+   The values below are only fallbacks. */
 :root {
   --bg: #1f1f1f;
   --text: #ececec;
   --muted: #8e8e8e;
-  --faint: #5a5a5a;
-  --line: #2e2e2e;
+  --accent: #ececec;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --size: 15px;
+  --leading: 1.65;
   --column: 560px;
+  --top: 96px;
+  --gap: 56px;
+  --radius: 6px;
   --wide: 900px;
+  --line: color-mix(in srgb, var(--text) 13%, var(--bg));
+  --faint: color-mix(in srgb, var(--text) 35%, var(--bg));
 }
 
 * { box-sizing: border-box; }
@@ -15,21 +24,24 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 15px/1.65 "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-family: var(--font);
+  font-size: var(--size);
+  line-height: var(--leading);
   -webkit-font-smoothing: antialiased;
 }
 
 main {
   max-width: var(--column);
   margin: 0 auto;
-  padding: 96px 24px 120px;
+  padding: var(--top) 24px 120px;
 }
 main.wide { max-width: var(--wide); }
 
 a { color: var(--text); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+.intro a, article a { color: var(--accent); }
 
-img, video { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+img, video { max-width: 100%; height: auto; display: block; border-radius: var(--radius); }
 
 p { margin: 0 0 16px; }
 .muted { color: var(--muted); }
@@ -37,14 +49,12 @@ p { margin: 0 0 16px; }
 /* ---------- Top: name + intro ---------- */
 .name { display: block; margin-bottom: 20px; }
 .intro { color: var(--muted); margin-bottom: 0; }
-.intro a { color: var(--text); }
 .cta { display: inline-block; margin-top: 2px; }
 
 /* ---------- Sections ---------- */
-section { margin-top: 56px; }
+section { margin-top: var(--gap); }
 .label { color: var(--muted); margin: 0 0 14px; font-weight: 400; font-size: inherit; }
 
-/* A row: title + muted note on the left, detail on the right */
 .rows { list-style: none; padding: 0; margin: 0; }
 .rows li {
   display: flex;
@@ -59,7 +69,7 @@ section { margin-top: 56px; }
 
 .inline { display: flex; flex-wrap: wrap; gap: 8px 32px; }
 
-.clock { margin-top: 56px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.clock { margin-top: var(--gap); color: var(--muted); display: flex; align-items: center; gap: 10px; }
 
 /* ---------- Sub-pages ---------- */
 .back { color: var(--muted); display: inline-block; margin-bottom: 40px; }
@@ -68,14 +78,21 @@ h1 { font-size: inherit; font-weight: 400; margin: 0 0 4px; }
 
 /* ---------- Posts ---------- */
 article .date { color: var(--muted); margin-bottom: 32px; }
-article p { color: #cfcfcf; }
+article p, article ul, article ol { color: color-mix(in srgb, var(--text) 85%, var(--bg)); }
+article h2 { font-size: 1.15em; font-weight: 500; margin: 40px 0 12px; }
+article h3 { font-size: inherit; font-weight: 500; color: var(--muted); margin: 32px 0 8px; }
+article ul, article ol { padding-left: 20px; }
+article blockquote { margin: 24px 0; padding-left: 16px; border-left: 2px solid var(--line); color: var(--muted); }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 article figure { margin: 32px 0; }
-article figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+article figcaption { color: var(--muted); font-size: 0.87em; margin-top: 8px; }
+article figcaption:empty { display: none; }
 article figure.wide {
   margin-left: calc(50% - min(46vw, 420px));
   margin-right: calc(50% - min(46vw, 420px));
 }
-code { font: 13px ui-monospace, Menlo, monospace; color: var(--text); }
+article iframe { border-radius: var(--radius); }
+code { font: 0.87em ui-monospace, Menlo, monospace; color: var(--text); }
 
 .file {
   display: flex;
@@ -84,6 +101,7 @@ code { font: 13px ui-monospace, Menlo, monospace; color: var(--text); }
   border: 1px solid var(--line);
   border-radius: 8px;
   margin: 24px 0;
+  color: var(--text) !important;
 }
 .file:hover { border-color: var(--faint); text-decoration: none; }
 
@@ -94,15 +112,9 @@ code { font: 13px ui-monospace, Menlo, monospace; color: var(--text); }
   gap: 8px;
   margin-top: 32px;
 }
-.grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--radius) * 0.6); }
 
 @media (max-width: 520px) {
-  main { padding-top: 56px; }
+  main { padding-top: min(var(--top), 56px); }
   .rows .note { display: block; margin-left: 0; }
 }
-
-/* ---------- Things the editor can produce inside posts ---------- */
-article h2 { font-size: inherit; font-weight: 500; margin: 40px 0 12px; }
-article h3 { font-size: inherit; font-weight: 500; color: var(--muted); margin: 32px 0 8px; }
-article ul { padding-left: 20px; color: #cfcfcf; }
-article blockquote { margin: 24px 0; padding-left: 16px; border-left: 2px solid var(--line); color: var(--muted); }

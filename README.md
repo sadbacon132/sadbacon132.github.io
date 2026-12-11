@@ -15,10 +15,13 @@ straight away. Use **View site** to see it. Close the Terminal window to stop th
 
 Don't edit the HTML files in `docs/` by hand. They're rebuilt from `content/` + `templates/`.
 
-## Writing posts
-A blank line starts a new paragraph. **bold**, *italic*, [link](https://…), `# Heading`, `- list`, `> quote`.
-Drag photos, videos or files into the text box. `{wide}` after a photo makes it wider.
-A YouTube or Vimeo link on its own line becomes a player. Plain HTML works too.
+## Using the editor
+- The middle of the editor is your site as it looks. Click any text to change it.
+- Select words for a toolbar: bold, italic, links (and headings, quotes and lists in posts).
+- Hover over rows, photos and links for more buttons (link, move, remove, make wide).
+- In posts, the bar at the top adds photos, videos, files, YouTube videos and lines.
+- The **Design** tab on the right changes colors, font, sizes and spacing. **Page** has the settings for the page you're on.
+- Everything saves on its own. **Publish** puts it online.
 
 ## Put it online (one time)
 1. Make a GitHub repo named `YOUR-USERNAME.github.io` and push this whole folder to it.
@@ -27,7 +30,11 @@ A YouTube or Vimeo link on its own line becomes a player. Plain HTML works too.
 
 After that, the editor's **Publish** button commits and pushes for you.
 
-## Limits
-Files in the site: 100 MB each, keep the whole thing under about 1 GB.
-DMGs: put them in a GitHub Release (2 GB each) and paste the link into a project.
-Long videos: YouTube or Vimeo.
+## Where uploads go
+Until `r2.json` is filled in, uploads go into `docs/media/` (100 MB per file).
+With Cloudflare R2 set up, the editor uploads photos, videos and files (up to ~5 GB, DMGs included)
+straight to R2 and links to them there.
+
+`r2.json` holds your R2 keys. It's git-ignored, so it never gets published. Keep it that way.
+- Check the settings work: `python3 tools/r2.py`
+- Move existing media from `docs/media/` to R2 (one time): `python3 tools/move_media_to_r2.py`
