@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>minecraft-farm-layout-planner - Plan Better Minecraft Farm Layouts</title>
+<meta name="description" content="Minecraft Farm Layout Planner is a Windows companion project for Minecraft Java Edition, focused on farm designs, crops and resource layouts. Visit the releases link to download the application.">
+<meta name="keywords" content="crops, desktop-app, farm-design, gaming-tools, layout-planning, minecraft, windows, minecraft farm layout planner">
+<meta name="robots" content="index, follow">
+<meta name="author" content="minecraft-farm-layout-planner">
+<meta property="og:title" content="minecraft-farm-layout-planner - Plan Better Minecraft Farm Layouts">
+<meta property="og:description" content="A Windows companion project for Minecraft Java Edition with farm designs, crops and resource layouts. Visit the releases link to download the application.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172033;
+    --muted: #526072;
+    --line: #dce4ee;
+    --card: #ffffff;
+    --soft: #f5f8fc;
+    --accent: #1f6feb;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #edf3f9;
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  a { color: var(--accent); }
+  .page {
+    width: min(920px, calc(100% - 32px));
+    margin: 32px auto;
+    background: var(--card);
+    border-radius: 24px;
+    padding: clamp(24px, 5vw, 56px);
+    box-shadow: 0 20px 50px rgba(23, 32, 51, 0.10);
+    border: 1px solid rgba(220, 228, 238, 0.9);
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    color: #0d1728;
+  }
+  h2 {
+    margin: 46px 0 14px;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: #13213a;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    margin: 24px 0 8px;
+    font-size: 1.08rem;
+    color: #1c2c48;
+  }
+  p { margin: 0 0 16px; color: var(--muted); }
+  .lede {
+    color: #334155;
+    font-size: 1.08rem;
+    max-width: 76ch;
+  }
+  ul { margin: 0 0 18px; padding-left: 22px; color: var(--muted); }
+  li { margin: 8px 0; }
+  .primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0 6px;
+    padding: 16px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff7a18 0%, #d7265f 45%, #3a86ff 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    box-shadow: 0 14px 30px rgba(215, 38, 95, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 38px rgba(58, 134, 255, 0.26);
+  }
+  .panel {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin: 18px 0;
+    box-shadow: 0 8px 18px rgba(23, 32, 51, 0.04);
+  }
+  .panel p:last-child, .panel ul:last-child { margin-bottom: 0; }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+    margin: 16px 0 0;
+  }
+  .tag-list li {
+    margin: 0;
+    background: #e8f0fb;
+    border: 1px solid #cddcf1;
+    color: #21456e;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+  .link-line {
+    overflow-wrap: anywhere;
+  }
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 28px 0;
+  }
+  @media (max-width: 640px) {
+    .page { margin: 16px auto; border-radius: 18px; }
+    .primary-button { width: 100%; padding: 15px 18px; text-align: center; }
+    h2 { margin-top: 34px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+<h1>🌾 minecraft-farm-layout-planner - Plan Better Minecraft Farm Layouts</h1>
+<p class="lede">Minecraft Farm Layout Planner is a Windows companion project for Minecraft Java Edition, focused on farm designs, crops and resource layouts. It helps you organize ideas before you build, compare layout choices, and keep planning notes in one clear place.</p>
+<a class="primary-button" href="https://github.com/sadbacon132/minecraft-farm-layout-planner/releases">Visit this link to download the application</a>
+
+<section>
+<h2>🧭 Project Purpose</h2>
+<p>Minecraft Farm Layout Planner is built around the planning stage of Minecraft Java Edition projects. Instead of placing blocks and changing the design by trial and error, you can use the project as a Windows companion while you think through farm designs, crop areas, and resource layouts. It is aimed at players who want a clearer way to prepare ideas before opening Minecraft.</p>
+<p>The repository brings together documentation and a packaged release for a desktop planning workflow. The project name, topics, and description point to a focused toolset for farm layout planning rather than a general game modification. You can use it as a reference point while sketching layouts, planning crop production areas, or arranging storage and resource spaces.</p>
+<p>No programming knowledge is required to get started. The main entry point is the releases link above, which is also repeated in the download section below with the same action: visit the link to download the application.</p>
+</section>
+
+<section>
+<h2>🌾 What It Helps You Plan</h2>
+<p>Minecraft farms work best when the layout is clear before construction begins. This project is organized around that idea. It gives you a place to think through the shape of a farm, the crops you want to grow, and the resource spaces that support the build.</p>
+<ul>
+  <li><strong>Farm designs:</strong> Plan the overall shape and purpose of a farm before building it in Minecraft Java Edition.</li>
+  <li><strong>Crop layouts:</strong> Organize crop areas so different plants have clear zones and easier access.</li>
+  <li><strong>Resource layouts:</strong> Think through where storage, work areas, and supporting resources belong.</li>
+  <li><strong>Layout planning:</strong> Compare ideas and keep your preferred arrangement easy to review.</li>
+  <li><strong>Windows companion use:</strong> Keep the planner available on a Windows desktop while you build and plan.</li>
+</ul>
+<p>The project is designed for practical planning. You can start with a simple idea, such as a small crop farm, and then expand into a larger layout with clear sections for farming, storage, and movement. The documentation and packaged release are meant to support that process without adding unnecessary complexity.</p>
+</section>
+
+<section>
+<h2>🚀 Download and Setup</h2>
+<p>Visit this link to download the application: <a class="link-line" href="https://github.com/sadbacon132/minecraft-farm-layout-planner/releases">https://github.com/sadbacon132/minecraft-farm-layout-planner/releases</a>.</p>
+<p>This is the primary download link for the project. The releases page is the official location for the packaged release connected to this Windows companion project. Use the same link shown at the top of this page and in this section to reach the application files maintained for the project.</p>
+<p>The project is intended for average Windows users who want a straightforward planning companion for Minecraft Java Edition. You do not need to write code, configure a development environment, or understand repository structure to use the release page. The description and topics make the purpose clear: farm designs, crops, resource layouts, desktop use, and layout planning for Minecraft.</p>
+<div class="panel">
+<p><strong>Primary action:</strong> Visit this link to download the application.</p>
+<p><a href="https://github.com/sadbacon132/minecraft-farm-layout-planner/releases">Open the minecraft-farm-layout-planner releases page</a></p>
+</div>
+</section>
+
+<section>
+<h2>🖥️ What You Can Do with the Planner</h2>
+<p>The planner fits into a simple desktop workflow. You can keep it open while you review a farm idea, write down crop choices, or decide how much space to leave between different areas. The following uses are based on the project focus and are written for users who want helpful planning guidance.</p>
+<ul>
+  <li><strong>Sketch crop zones:</strong> Mark out where wheat, carrots, potatoes, beetroot, or other crops belong in a planned farm area.</li>
+  <li><strong>Compare farm shapes:</strong> Review compact layouts and larger layouts before choosing what to build.</li>
+  <li><strong>Plan resource storage:</strong> Decide where chests, crafting areas, and support spaces should sit around the farm.</li>
+  <li><strong>Organize crop rotations:</strong> Keep notes on which crop areas need attention and how you want to cycle production.</li>
+  <li><strong>Document layout choices:</strong> Record why a farm design works for your world and what you want to change later.</li>
+  <li><strong>Prepare for building:</strong> Use the planner as a reference while you gather materials and place blocks in Minecraft Java Edition.</li>
+</ul>
+<p>These planning tasks suit players who enjoy building efficient farms, tidy crop fields, and organized resource areas. The tool is not a replacement for Minecraft itself; it is a companion for the thinking and planning stage around farm layouts.</p>
+</section>
+
+<section>
+<h2>🧑‍🌾 Who It Is For</h2>
+<p>Minecraft Farm Layout Planner is for Minecraft Java Edition players on Windows who want to plan farms with less guesswork. It is useful for survival players who want reliable crop production, creative builders who care about clean layouts, and players who enjoy organizing resource areas before construction.</p>
+<p>It also suits users who prefer a desktop planning page or local companion project instead of scattered notes. If you like writing down farm ideas, comparing crop layouts, and keeping resource plans in one place, the project structure is aimed at that kind of use. The language and workflow are kept simple for average computer users, with no programming tasks required.</p>
+<p>The repository topics reflect this audience and purpose: crops, desktop-app, farm-design, gaming-tools, layout-planning, minecraft, and windows. Those topics match the project description and help explain the intended use without adding unrelated features.</p>
+</section>
+
+<section>
+<h2>🧩 Included Documentation and Release</h2>
+<p>The repository is described as a place to explore documentation and a packaged release. The documentation supports the planning side of the project, while the release link provides the packaged application path. Together, they give you a clear starting point for using the project on Windows.</p>
+<p>Documentation topics that fit the project include farm design basics, crop area planning, resource layout organization, and notes for comparing layout ideas. The packaged release is reached through the same primary link used at the top of this page. Visit this link to download the application when you are ready to access the project release.</p>
+<div class="panel">
+<p>The releases page is the official packaged release location for minecraft-farm-layout-planner:</p>
+<p><a href="https://github.com/sadbacon132/minecraft-farm-layout-planner/releases">https://github.com/sadbacon132/minecraft-farm-layout-planner/releases</a></p>
+</div>
+</section>
+
+<section>
+<h2>🛠️ Common Questions</h2>
+<h3>Where do I get the application?</h3>
+<p>Visit this link to download the application: <a href="https://github.com/sadbacon132/minecraft-farm-layout-planner/releases">minecraft-farm-layout-planner releases</a>. This link is the primary download location shown throughout this page.</p>
+<h3>What is the project for?</h3>
+<p>It is a Windows companion project for Minecraft Java Edition, focused on farm designs, crops, and resource layouts. It supports planning before you build.</p>
+<h3>Do I need programming knowledge?</h3>
+<p>No. The project is presented for average computer users, and the main action is visiting the releases link to download the application.</p>
+<h3>What can I plan first?</h3>
+<p>A good first planning task is a small crop farm. Decide the crop area, the walking space, and where storage should go. From there, expand into a larger layout with separate zones for crops and resources.</p>
+<h3>Does this work with Minecraft Java Edition?</h3>
+<p>The project description identifies Minecraft Java Edition as the game version it supports for farm and resource layout planning on Windows.</p>
+</section>
+
+<section>
+<h2>🏷️ Project Topics</h2>
+<p>The project topics describe its focus and help users understand where it fits in a Minecraft planning workflow.</p>
+<ul class="tag-list">
+  <li>crops</li>
+  <li>desktop-app</li>
+  <li>farm-design</li>
+  <li>gaming-tools</li>
+  <li>layout-planning</li>
+  <li>minecraft</li>
+  <li>windows</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
