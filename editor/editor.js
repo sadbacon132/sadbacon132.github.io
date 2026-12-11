@@ -107,6 +107,14 @@ function clean(html, { blocks = true } = {}) {
   const walk = node => {
     for (const el of [...node.children]) {
       if (el.classList.contains("tools")) { el.remove(); continue; }
+      if (el.classList.contains("fx")) {
+        const key = [...el.classList].find(c => c.startsWith("fx-"));
+        const plainFx = document.createElement("span");
+        plainFx.className = `fx ${key}`;
+        plainFx.textContent = el.dataset.word || el.textContent;
+        el.replaceWith(plainFx);
+        continue;
+      }
       walk(el);
       const tag = el.tagName.toLowerCase();
       if (tag === "div") {
@@ -321,6 +329,7 @@ function richPaste(el, onFiles) {
   });
 }
 
+// Words with hover effects (built by hand, see docs/fx.js) show live but can't be typed into.
 // Links inside the canvas never navigate away while editing
 canvas.addEventListener("click", e => { if (e.target.closest("a")) e.preventDefault(); });
 
@@ -346,6 +355,7 @@ function renderHome() {
   const intro = h("p", { class: "intro", "data-rich": "inline", "data-ph": "Write a short intro about yourself…" });
   intro.contentEditable = "true";
   intro.innerHTML = toEditor(s.intro);
+  window.siteFx?.expandAll(intro, true);
   intro.addEventListener("input", () => { s.intro = clean(intro.innerHTML, { blocks: false }); saveSite(); });
   intro.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); document.execCommand("insertLineBreak"); } });
   richPaste(intro);
@@ -480,6 +490,7 @@ async function openPost(slug) {
   const body = h("div", { class: "post-body", "data-rich": "full" });
   body.contentEditable = "true";
   body.innerHTML = toEditor(post.html || "") || "<p><br></p>";
+  window.siteFx?.expandAll(body, true);
   prepMedia(body);
   body.addEventListener("input", () => queuePostSave());
   richPaste(body, files => uploadInto(files));

@@ -118,3 +118,39 @@ code { font: 0.87em ui-monospace, Menlo, monospace; color: var(--text); }
   main { padding-top: min(var(--top), 56px); }
   .rows .note { display: block; margin-left: 0; }
 }
+
+/* ---------- Word hover effects (see fx.js) ---------- */
+.fx { position: relative; display: inline-block; white-space: nowrap; color: var(--text); cursor: default; outline: none; }
+.fx-icon { display: inline-block; margin-right: .28em; font-size: .9em; line-height: 1; transform-origin: 50% 60%; }
+.fx-word { display: inline-block; }
+.fx-l { display: inline-block; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+.fx-pop {
+  display: inline-block; width: 0; opacity: 0; font-size: .92em; line-height: 1; text-align: center;
+  transform: translateY(.35em) scale(0) rotate(-25deg);
+  transition: width .4s cubic-bezier(.3, 1.4, .5, 1), opacity .2s, transform .5s cubic-bezier(.3, 1.7, .5, 1);
+  transition-delay: calc(var(--i) * 55ms);
+}
+.fx-ecg {
+  position: absolute; left: 1.2em; right: 0; bottom: -.42em; width: calc(100% - 1.2em); height: .62em;
+  overflow: visible; opacity: 0; transition: opacity .25s;
+}
+.fx-ecg path {
+  fill: none; stroke: #ff4f5e; stroke-width: 1.6px; vector-effect: non-scaling-stroke;
+  stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .32 .68; stroke-dashoffset: 1;
+}
+.fx-physio:hover .fx-pop, .fx-physio:focus .fx-pop { width: 1.2em; opacity: 1; transform: none; }
+.fx-physio:hover .fx-icon, .fx-physio:focus .fx-icon { animation: fx-beat .86s ease-in-out infinite; }
+.fx-physio:hover .fx-ecg, .fx-physio:focus .fx-ecg { opacity: 1; }
+.fx-physio:hover .fx-ecg path, .fx-physio:focus .fx-ecg path { animation: fx-trace 1.3s linear infinite; }
+.fx-physio:hover .fx-l:nth-child(odd) { transform: translateY(-.06em); }
+@keyframes fx-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.28); }
+  30% { transform: scale(.96); }
+  45% { transform: scale(1.16); }
+  65% { transform: scale(1); }
+}
+@keyframes fx-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fx * { transition: none !important; animation: none !important; }
+}
